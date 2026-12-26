@@ -4,6 +4,8 @@ Estimates which 2° x 2° cells of the world have a higher relative risk of an
 M5.5+ earthquake in the following year. It does NOT predict the exact date,
 time or location of an earthquake.
 
+**Live Demo:** https://earthquake-risk-prediction-h2qjgohvtnlwzdu9abhhyx.streamlit.app/
+
 ## Data
 USGS Earthquake Catalog, M5.5+, worldwide. Events from 1990 to 2025 are used.
 
