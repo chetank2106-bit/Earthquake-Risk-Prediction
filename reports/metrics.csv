@@ -1,0 +1,3 @@
+model,roc_auc,top5_recall_%,top5_precision_%
+Baseline,0.946,80.038,26.111
+ML Model,0.971,79.328,25.88
