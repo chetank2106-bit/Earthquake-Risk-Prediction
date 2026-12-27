@@ -19,10 +19,10 @@ quakes, preds, metrics = load()
 
 st.title("🌍 Global Earthquake Risk Forecasting System")
 st.write(
-    "Historical data se estimate ki har 2°×2° cell mein agle saal M5.5+ "
-    "earthquake ka relative risk kitna hai."
+    "Estimates the relative risk of an M5.5+ earthquake in the following year "
+    "for each 2°×2° cell, using historical data."
 )
-st.warning("Ye exact earthquake prediction nahi hai, sirf relative risk forecast hai.")
+st.warning("This is not exact earthquake prediction. It is a relative risk forecast.")
 
 c1, c2, c3 = st.columns(3)
 c1.metric("Earthquakes (1990-2025)", f"{len(quakes):,}")
@@ -47,11 +47,11 @@ top = preds[preds["year"] == year].nlargest(810, "risk").copy()
 top["latitude"] = (top["cell_id"] // 180) * 2 - 89
 top["longitude"] = (top["cell_id"] % 180) * 2 - 179
 st.dataframe(top[["latitude", "longitude", "risk", "target"]], hide_index=True)
-st.caption("target = 1 matlab us saal us cell mein sach mein earthquake aaya.")
+st.caption("target = 1 means the cell actually had an M5.5+ earthquake that year.")
 
 st.header("Model Performance: ML vs Baseline")
 st.dataframe(metrics, hide_index=True)
 st.write(
-    "ML model ka ROC-AUC behtar hai, lekin top 5% recall mein baseline "
-    "lagbhag barabar (thoda aage) hai."
+    "The ML model has a better ROC-AUC, while the simple baseline is about "
+    "equal (slightly ahead) on top 5% recall."
 )
